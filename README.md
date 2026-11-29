@@ -6,8 +6,11 @@ Hráč se nachází v odletové hale mezinárodního letiště těsně před odl
 ## 2. Tým a rozdělení rolí
 
 **Vstup uživatele** | `src/parser.h`, `src/parser.c`, `README.md` | Justýna
+
 **Mapa a pohyb** | `main.c` | Josef
+
 **Inventář a předměty** | Filip
+
 **Časový limit a testování** | Saša
 
 ## 4. Struktura repozitáře
