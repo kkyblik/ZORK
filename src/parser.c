@@ -2,9 +2,7 @@
 #include <ctype.h>
 #include <string.h>
 
-// ============================================================================
-// 1. SEZNAMY POVOLENÝCH PŘÍKAZŮ (slovník našeho parseru)
-// ============================================================================
+// 1. SEZNAMY POVOLENÝCH PŘÍKAZŮ
 
 // Pohyb po letišti
 static const char *DIRECTIONS[] = {"north", "south", "east", "west", NULL};
@@ -15,9 +13,8 @@ static const char *SINGLE_VERBS[] = {"look", "inventory", "save", "restore", "he
 // Dvouslovné příkazy (hráč musí napsat sloveso + konkrétní předmět)
 static const char *OBJECT_VERBS[] = {"take", "drop", "use", "open", "read", NULL};
 
-// ============================================================================
+
 // 2. POMOCNÉ FUNKCE
-// ============================================================================
 
 /**
  * Pomocná funkce: Ověří, zda se hledané slovo nachází v daném seznamu.
@@ -47,9 +44,8 @@ static void clean_string(const char *src, char *dest, int max_len) {
     dest[j] = '\0'; // Ukončíme čistý text povinnou nulou
 }
 
-// ============================================================================
+
 // 3. HLAVNÍ FUNKCE PARSERU
-// ============================================================================
 
 /**
  * Rozebere vstupní řádek od uživatele (raw_input) na sloveso a objekt.
