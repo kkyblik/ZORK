@@ -52,7 +52,7 @@ static void clean_string(const char *src, char *dest, int max_len) {
  * Vrací vyplněnou strukturu Command (s valid = 1 pro platný příkaz, nebo valid = 0 pro chybu).
  */
 Command parse_input(const char *raw_input) {
-    // Připravíme prázdnou strukturu Command (výchozí stav je chyba: valid = 0)
+    // Připravíme prázdnou strukturu Command
     Command cmd;
     strcpy(cmd.verb, "");
     strcpy(cmd.object, "");
