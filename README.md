@@ -40,7 +40,8 @@ Hráč se nachází v odletové hale mezinárodního letiště těsně před odl
 * **Pomocí `gcc`:**
 
      gcc -std=c11 -Wall -Wextra main.c src/parser.c -o zork
-      ./zork
+  
+     ./zork
 
  ---- Po doplnění  se k příkazu přidají i další soubory `src/... .c`, `src/... .c` a `src/... .c` ----
 
