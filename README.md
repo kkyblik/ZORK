@@ -1,7 +1,7 @@
 # ZORK by team 2 – Ztracený na letišti
 
 ## 1. O hře a cíl
-Hráč se nachází v odletové hale mezinárodního letiště těsně před odletem. V omezeném časovém limitu musí prozkoumat jednotlivé části terminálu, posbírat klíčové předměty a včas projít přes bezpečnostní kontrolu až k odletové bráně.
+Hráč se nachází v odletové hale letiště těsně před odletem. V omezeném časovém limitu musí prozkoumat jednotlivé části terminálu, posbírat klíčové předměty a včas projít přes bezpečnostní kontrolu až k odletové bráně.
 
 ## 2. Tým a rozdělení rolí
 
@@ -17,10 +17,10 @@ Hráč se nachází v odletové hale mezinárodního letiště těsně před odl
 
     ZORK/
     ├── README.md               # Hlavní dokumentace projektu
-    ├── (( CMakeLists.txt          # Konfigurace překladu a testů )) UDELAT
+    ├── (( CMakeLists.txt          # Konfigurace překladu a testů )) VYTVORIT
     ├── main.c                  # Vstupní bod programu a hlavní herní smyčka
-    ├── src/                    # Zdrojové a hlavičkové soubory hry
-    |      ├── parser.h / .c    # Zpracování a validace textových příkazů
+    ├── src/                    # Soubory hry
+    |      ├── parser.h / .c    # Zpracování vstupu uživatele
     |      ├──                  # Pohyb hráče
     |      ├──                  # Práce s předměty a inventáře
     |      ├──                  # Časový limit do odletu 
@@ -29,10 +29,13 @@ Hráč se nachází v odletové hale mezinárodního letiště těsně před odl
            ├──
            ├──
            ├──
+           ├──                  # Test celé hry
     └── docs/                   # Schéma mapy
            ├──
 
 ## 5. Přehled herních příkazů
+
+--- v aj nebo čj ? ---
 
 ## 6. Kompilace a testování
 
@@ -49,6 +52,6 @@ Hráč se nachází v odletové hale mezinárodního letiště těsně před odl
  ----po vytvoření CMakeLists.txt----
 
 ### Testování
-* **Jednotkové testy (Unit testy):** Každý modul bude testován samostatně pomocí standardní knihovny `<assert.h>`.
+* **Jednotkové unit testy:** Každý si vytvoří samostatný test pro danou část projektu.
 * **Celé hry:** 
   ----- DOPLNIME`----
