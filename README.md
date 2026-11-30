@@ -11,7 +11,7 @@ Hráč se nachází v odletové hale letiště těsně před odletem. V omezené
 
 **Inventář a předměty** | Filip
 
-**Časový limit a testování** | Saša
+**Časový limit a testování** | `src/timer.h`, `src/timer.c`| Saša
 
 ## 4. Struktura repozitáře
 
