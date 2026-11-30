@@ -33,15 +33,37 @@ static int is_in_list(const char *word, const char *list[]) {
  * Pomocná funkce: Upraví text od hráče (src) a uloží ho do čistého pole (dest).
  * Převede všechna velká písmena na malá a smaže neviditelný znak odentrování (\n).
  */
-static void clean_string(const char *src, char *dest, int max_len) {
-    int j = 0;
-    for (int i = 0; src[i] != '\0' && j < max_len - 1; i++) {
+static int clean_string(const char *src, char *dest, size_t max_len) {
+    size_t j = 0;
+    for (size_t i = 0; src[i] != '\0'; i++) {
         if (src[i] == '\n' || src[i] == '\r') {
             continue; // Přeskočíme znak nového řádku
+        }
+        if (j >= max_len - 1) {
+            dest[j] = '\0';
+            return 0;
         }
         dest[j++] = (char)tolower((unsigned char)src[i]);
     }
     dest[j] = '\0'; // Ukončíme čistý text povinnou nulou
+    return 1;
+}
+
+static int is_valid_object(const char *word) {
+    if (*word == '\0') {
+        return 0;
+    }
+
+    int has_letter = 0;
+    for (const unsigned char *p = (const unsigned char *)word; *p != '\0'; p++) {
+        if (*p > 0x7f || !isalnum(*p)) {
+            return 0;
+        }
+        if (isalpha(*p)) {
+            has_letter = 1;
+        }
+    }
+    return has_letter;
 }
 
 
@@ -58,17 +80,28 @@ Command parse_input(const char *raw_input) {
     strcpy(cmd.object, "");
     cmd.valid = 0;
 
+    if (raw_input == NULL) {
+        return cmd;
+    }
+
     // Krok 1: Očistíme vstup (zmenšíme písmena a odstraníme odentrování)
     char cleaned[32];
-    clean_string(raw_input, cleaned, sizeof(cleaned));
+    if (!clean_string(raw_input, cleaned, sizeof(cleaned))) {
+        return cmd;
+    }
 
-    // Krok 2: Rozdělíme vyčištěný text podle mezer na první a druhé slovo
+    // Krok 2: Rozdělíme vyčištěný text podle mezer na jednotlivá slova
     char *first_word = strtok(cleaned, " \t");
     char *second_word = strtok(NULL, " \t");
+    char *third_word = strtok(NULL, " \t");
 
     // Krok 3: Kontrola prázdného vstupu
     if (first_word == NULL) {
         return cmd; // Vracíme valid = 0
+    }
+
+    if (third_word != NULL) {
+        return cmd;
     }
 
     // Krok 4: Zpracování jednoslovného příkazu
@@ -87,6 +120,10 @@ Command parse_input(const char *raw_input) {
         return cmd;
     }
 
+    if (strlen(second_word) >= sizeof(cmd.object) || !is_valid_object(second_word)) {
+        return cmd;
+    }
+
     // Krok 5: Zpracování dvouslovného příkazu
     // Varianta A: Pohyb ve tvaru "go" + platný směr
     if (strcmp(first_word, "go") == 0 && is_in_list(second_word, DIRECTIONS)) {
@@ -97,8 +134,7 @@ Command parse_input(const char *raw_input) {
     // Varianta B: Práce s předmětem ve tvaru sloveso + předmět
     else if (is_in_list(first_word, OBJECT_VERBS)) {
         strcpy(cmd.verb, first_word);
-        strncpy(cmd.object, second_word, sizeof(cmd.object) - 1);
-        cmd.object[sizeof(cmd.object) - 1] = '\0';
+        strcpy(cmd.object, second_word);
         cmd.valid = 1;
     }
 
